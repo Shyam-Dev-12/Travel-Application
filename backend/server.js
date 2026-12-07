@@ -25,10 +25,16 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
+
 app.use(cors({
-    origin: "*", // allow your frontend
-    credentials: true,               // allow cookies if needed
+    origin: [
+        "https://travel-application-black.vercel.app"
+    ],
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
 }));
+
 
 // Routes
 app.use("/api/users", userRoutes);

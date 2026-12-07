@@ -54,9 +54,14 @@ export const RegisterScreen = () => {
       // dispatch(setCredentials({...res}))
       // navigate(redirect)        
       navigate('/login')                                             
-    }catch(error){
-        toast.error(error?.data.message  || error.message)
-    }
+      } catch(error) {
+          toast.error(
+              error?.data?.message ||
+              error?.error ||
+              error?.message ||
+              "Registration failed. Please try again."
+          );
+      }
   }
 
 
